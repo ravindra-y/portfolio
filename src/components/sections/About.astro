@@ -1,0 +1,49 @@
+---
+import { Image } from 'astro:assets';
+import picImg from '@/assets/images/pic.webp';
+---
+
+<section
+  id="about"
+  class="px-4 my-8 sm:my-12"
+>
+  <div class="max-w-7xl mx-auto py-12 sm:py-20 md:py-24 px-5 sm:px-8 md:px-12 border-4 border-black bg-white shadow-hard-lg">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center">
+      <div class="md:col-span-4 max-w-xs w-full mx-auto md:max-w-none reveal">
+        <div class="aspect-square bg-gray-200 border-4 border-black relative shadow-hard overflow-hidden group">
+          <Image
+            src={picImg}
+            alt="Ravindra"
+            class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
+          />
+          <span class="absolute top-2 left-2 bg-neo-red text-white px-2 font-mono text-xs border border-black z-10">
+            AVATAR.PNG
+          </span>
+        </div>
+      </div>
+      <div class="md:col-span-8 flex flex-col justify-center reveal">
+        <h2 class="text-4xl sm:text-5xl md:text-6xl font-black uppercase mb-4 sm:mb-6">Who am I?</h2>
+        <p class="font-mono text-base sm:text-lg md:text-xl leading-relaxed mb-5 sm:mb-6">
+          I am Ravindra. A creative developer who believes the web has become too
+          sanitized. I bring
+          <span class="bg-neo-yellow px-1 border border-black">personality</span>
+          back to code.
+        </p>
+        <p class="font-mono text-sm sm:text-base md:text-lg mb-6 sm:mb-8 text-gray-600 border-l-4 border-neo-purple pl-4">
+          &gt; Specialized in Designing and Web Development.<br />
+          &gt; Obsessed with Perfection and AI.<br />
+          &gt; 3+ years of shipping code that works.
+        </p>
+
+        <div class="flex flex-wrap gap-3 sm:gap-4">
+          <div class="bg-neo-black text-white px-3 sm:px-4 py-2 font-mono text-xs sm:text-sm border-2 border-transparent">
+            📍 LOCATION: WORLDWIDE
+          </div>
+          <div class="bg-neo-green text-black px-3 sm:px-4 py-2 font-mono text-xs sm:text-sm border-2 border-black">
+            🟢 STATUS: AVAILABLE
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

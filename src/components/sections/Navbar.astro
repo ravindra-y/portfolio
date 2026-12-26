@@ -1,0 +1,98 @@
+---
+import { NAV_LINKS, SITE } from '@/data/site';
+---
+
+<nav class="fixed top-0 w-full z-50 px-3 sm:px-4 py-3 sm:py-4 pointer-events-none">
+  <div class="max-w-7xl mx-auto flex justify-between items-center gap-3 pointer-events-auto">
+    <a
+      href="#"
+      class="bg-neo-white border-2 border-black px-3 sm:px-4 py-1 text-xl sm:text-2xl font-black shadow-hard hover:bg-neo-yellow transition-all hover:translate-x-1 hover:translate-y-1 hover:shadow-none cursor-hover shrink-0"
+    >
+      {SITE.brand}
+    </a>
+
+    <div class="hidden md:flex gap-2 lg:gap-4 bg-white border-2 border-black p-2 shadow-hard">
+      {
+        NAV_LINKS.map((link) => (
+          <a
+            href={link.href}
+            class={
+              link.highlight
+                ? 'px-3 py-1 font-mono font-bold text-sm bg-neo-yellow border border-black hover:bg-neo-pink transition-colors cursor-hover whitespace-nowrap'
+                : 'px-3 py-1 font-mono font-bold text-sm hover:bg-black hover:text-white transition-colors cursor-hover whitespace-nowrap'
+            }
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </div>
+
+    <button
+      id="mobile-menu-toggle"
+      type="button"
+      aria-label="Toggle navigation menu"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      class="md:hidden bg-neo-white border-2 border-black w-11 h-11 flex items-center justify-center shadow-hard hover:bg-neo-yellow transition-colors cursor-hover shrink-0"
+    >
+      <i id="mobile-menu-icon" class="ri-menu-3-line text-2xl"></i>
+    </button>
+  </div>
+
+  <div
+    id="mobile-menu"
+    class="hidden md:hidden max-w-7xl mx-auto mt-3 bg-white border-2 border-black p-3 shadow-hard pointer-events-auto"
+  >
+    <div class="flex flex-col gap-2">
+      {
+        NAV_LINKS.map((link) => (
+          <a
+            href={link.href}
+            data-mobile-nav-link
+            class={
+              link.highlight
+                ? 'px-4 py-2.5 font-mono font-bold text-sm bg-neo-yellow border-2 border-black hover:bg-neo-pink transition-colors text-center'
+                : 'px-4 py-2.5 font-mono font-bold text-sm border-2 border-transparent hover:border-black hover:bg-black hover:text-white transition-colors'
+            }
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</nav>
+
+<script>
+  const toggleBtn = document.getElementById('mobile-menu-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const menuIcon = document.getElementById('mobile-menu-icon');
+  const navLinks = document.querySelectorAll('[data-mobile-nav-link]');
+
+  function setMenuOpen(open: boolean) {
+    if (!toggleBtn || !mobileMenu) return;
+    mobileMenu.classList.toggle('hidden', !open);
+    toggleBtn.setAttribute('aria-expanded', String(open));
+    if (menuIcon) {
+      menuIcon.className = open
+        ? 'ri-close-line text-2xl'
+        : 'ri-menu-3-line text-2xl';
+    }
+  }
+
+  toggleBtn?.addEventListener('click', () => {
+    const isExpanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+    setMenuOpen(!isExpanded);
+  });
+
+  navLinks.forEach((link) => {
+    link.addEventListener('click', () => setMenuOpen(false));
+  });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth >= 768) {
+      setMenuOpen(false);
+    }
+  });
+</script>

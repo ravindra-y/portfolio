@@ -1,0 +1,15 @@
+---
+interface Props {
+  text: string;
+}
+
+const { text } = Astro.props;
+---
+
+<div class="border-b-4 border-black bg-neo-blue py-2.5 sm:py-3 relative z-20">
+  <div class="marquee-container font-mono font-bold text-lg sm:text-2xl text-white">
+    <div class="marquee-content whitespace-nowrap">
+      {text}
+    </div>
+  </div>
+</div>

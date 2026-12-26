@@ -1,0 +1,49 @@
+---
+import { SKILLS } from '@/data/skills';
+---
+
+<section
+  id="skills"
+  class="py-20 bg-neo-black text-neo-white border-y-4 border-black relative overflow-hidden"
+>
+  <div
+    class="absolute inset-0 opacity-20"
+    style="background-image: linear-gradient(#333 1px, transparent 1px), linear-gradient(90deg, #333 1px, transparent 1px); background-size: 40px 40px;"
+  ></div>
+
+  <div class="max-w-[1400px] mx-auto px-4 relative z-10">
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-3 mb-8 sm:mb-12 border-b-4 border-white pb-4">
+      <h2 class="text-4xl sm:text-6xl md:text-8xl font-black uppercase text-white tracking-tighter break-words">
+        TECH<span class="text-neo-green">_STACK</span>
+      </h2>
+      <div class="flex items-center gap-2 mb-1 md:mb-4">
+        <div class="w-3 h-3 bg-red-500 rounded-full animate-pulse"></div>
+        <p class="font-mono text-neo-green text-xs sm:text-sm font-bold">
+          /// SYSTEM_OPTIMIZED
+        </p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 border-t-2 border-l-2 border-white/20">
+      {
+        SKILLS.map((skill) => (
+          <div
+            class={`group h-20 sm:h-24 border-r-2 border-b-2 border-white/20 bg-neo-black ${skill.hoverBgClass} transition-all duration-0 hover:z-10 relative cursor-hover flex flex-col items-center justify-center p-2`}
+          >
+            <div class="text-neo-green group-hover:text-black font-mono text-[10px] sm:text-xs mb-1 opacity-50 whitespace-nowrap">
+              {skill.category}
+            </div>
+            <div class="text-white group-hover:text-black font-black font-display text-base sm:text-lg xl:text-xl uppercase text-center leading-tight">
+              {skill.name}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="border-t-4 border-white mt-8 pt-4 flex justify-between font-mono text-xs text-gray-500">
+      <span>TOTAL_NODES: {SKILLS.length}</span>
+      <span>MEMORY_USAGE: 128MB</span>
+    </div>
+  </div>
+</section>

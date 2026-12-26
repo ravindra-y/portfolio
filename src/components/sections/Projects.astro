@@ -1,0 +1,67 @@
+---
+import { Image } from 'astro:assets';
+import { PROJECTS } from '@/data/projects';
+import { SITE } from '@/data/site';
+---
+
+<section
+  id="projects"
+  class="py-16 sm:py-24 bg-neo-yellow border-t-4 border-black px-4 overflow-hidden"
+>
+  <div class="max-w-7xl mx-auto">
+    <h2 class="text-4xl sm:text-6xl md:text-8xl lg:text-9xl font-black mb-10 sm:mb-16 uppercase tracking-tighter text-white drop-shadow-[4px_4px_0_rgba(0,0,0,1)] text-stroke-black">
+      Selected Works
+    </h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-12 items-start">
+      {
+        PROJECTS.map((project) => (
+          <article class="reveal group bg-white border-4 border-black p-4 shadow-hard md:even:mt-20">
+            <div class="bg-black border-2 border-black aspect-video relative overflow-hidden mb-5 sm:mb-6 group-hover:shadow-none transition-all">
+              <Image
+                src={project.image}
+                alt={project.alt}
+                class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity"
+              />
+            </div>
+            <div class="flex justify-between items-start gap-3 mb-3">
+              <h3
+                class={`text-2xl sm:text-3xl lg:text-4xl font-black uppercase leading-tight ${project.hoverTitleClass} transition-colors glitch-hover break-words`}
+              >
+                {project.title}
+              </h3>
+              <a
+                href={project.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`View ${project.title} on GitHub`}
+                class="w-11 h-11 sm:w-12 sm:h-12 shrink-0 border-2 border-black bg-neo-green flex items-center justify-center hover:bg-black hover:text-white transition-all cursor-hover shadow-hard-sm"
+              >
+                <i class="ri-arrow-right-up-line text-xl sm:text-2xl"></i>
+              </a>
+            </div>
+            <p class="font-mono text-xs sm:text-sm mb-4 leading-relaxed">
+              {project.description}
+            </p>
+            <div class="flex gap-2 font-mono text-xs font-bold flex-wrap">
+              {project.tags.map((tag) => (
+                <span class="bg-neo-black text-white px-2 py-1">{tag}</span>
+              ))}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="text-center mt-14 sm:mt-24">
+      <a
+        href={SITE.githubReposUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-block bg-neo-black text-white px-6 sm:px-12 py-4 sm:py-5 font-bold font-mono text-base sm:text-xl hover:bg-neo-white hover:text-black border-4 border-black transition-all shadow-hard hover:shadow-none cursor-hover"
+      >
+        VIEW ALL REPOS ON GITHUB
+      </a>
+    </div>
+  </div>
+</section>

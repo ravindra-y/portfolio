@@ -1,0 +1,26 @@
+{
+  "name": "ravindra-portfolio-astro",
+  "type": "module",
+  "version": "2.0.0",
+  "private": true,
+  "description": "NeoBrutalist developer portfolio built with Astro, TypeScript, Tailwind CSS v4, and Resend",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "node --env-file-if-exists=.env ./dist/server/entry.mjs",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/node": "^11.2.2",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.3",
+    "resend": "^6.51.2",
+    "tailwindcss": "^4.3.5",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^6.0.3"
+  }
+}
