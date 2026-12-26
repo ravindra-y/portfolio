@@ -3,7 +3,7 @@ import vercel from '@astrojs/vercel';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  site: 'https://portfolio-sable-iota-14.vercel.app',
+  site: 'https://www.ravindrayadav.me',
   output: 'static',
   adapter: vercel(),
   vite: {

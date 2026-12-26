@@ -27,7 +27,7 @@ export const SITE = {
   keywords:
     'Ravindra, Full Stack Developer, NeoBrutalist, Portfolio, Web Development, UI/UX, Javascript, React',
   author: 'Ravindra',
-  url: 'https://portfolio-sable-iota-14.vercel.app/',
+  url: 'https://www.ravindrayadav.me/',
   ogImage: '/og-image.webp',
   favicon: '/favicon.png',
   resumePath: '/resume/ravindra-resume.pdf',
