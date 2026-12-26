@@ -27,7 +27,7 @@ export const SITE = {
   keywords:
     'Ravindra, Full Stack Developer, NeoBrutalist, Portfolio, Web Development, UI/UX, Javascript, React',
   author: 'Ravindra',
-  url: 'https://www.ravindrayadav.me/',
+  url: 'https://ravindrayadav.me/',
   ogImage: '/og-image.webp',
   favicon: '/favicon.png',
   resumePath: '/resume/ravindra-resume.pdf',
