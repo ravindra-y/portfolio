@@ -101,13 +101,13 @@ import { SITE } from '@/data/site';
               class="bg-white border-2 border-black p-3 font-bold focus:outline-none focus:bg-neo-yellow focus:shadow-hard-sm transition-all resize-none cursor-hover"
             ></textarea>
           </div>
-          <button
+          <sakuga-button
             id="contact-submit-btn"
             type="submit"
-            class="w-full bg-neo-blue text-white font-black text-xl py-4 border-2 border-black shadow-hard neo-button hover:bg-neo-black hover:translate-y-1 hover:shadow-none transition-all cursor-hover"
+            class="cursor-hover"
           >
             <span id="contact-submit-label">TRANSMIT DATA</span>
-          </button>
+          </sakuga-button>
           <p
             id="contact-form-status"
             class="hidden font-mono text-xs uppercase tracking-wide"
@@ -124,11 +124,11 @@ import { SITE } from '@/data/site';
         >
           <div class="transmission-success-card">
             <div class="transmission-scanline" aria-hidden="true"></div>
-            <div class="transmission-icon" aria-hidden="true">
-              <i class="ri-checkbox-circle-fill"></i>
-              <span class="transmission-ring"></span>
-              <span class="transmission-ring transmission-ring--delay"></span>
-            </div>
+            <img
+              src="/gojo-satoru-ok.gif"
+              alt="Gojo Satoru OK"
+              class="transmission-gif"
+            />
             <h3 class="text-2xl font-black uppercase transmission-success-title">
               Transmission Received
             </h3>

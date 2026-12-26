@@ -1,3 +1,8 @@
+interface SakugaButtonElement extends HTMLElement {
+  disabled: boolean;
+  done(hold?: number): void;
+}
+
 const CONTACT_FORM_ENDPOINT = '/api/contact';
 
 const contactForm = document.getElementById(
@@ -5,7 +10,7 @@ const contactForm = document.getElementById(
 ) as HTMLFormElement | null;
 const contactSubmitBtn = document.getElementById(
   'contact-submit-btn',
-) as HTMLButtonElement | null;
+) as SakugaButtonElement | null;
 const contactSubmitLabel = document.getElementById('contact-submit-label');
 const contactFormStatus = document.getElementById('contact-form-status');
 const contactFormFields = document.getElementById('contact-form-fields');
@@ -15,6 +20,8 @@ const contactSuccessMessage = document.getElementById(
 );
 
 let contactSuccessTimeoutId: ReturnType<typeof setTimeout> | null = null;
+let contactSuccessDelayId: ReturnType<typeof setTimeout> | null = null;
+let isSubmitting = false;
 
 type StatusTone = 'neutral' | 'success' | 'error';
 
@@ -99,6 +106,11 @@ function setContactFormView(isSuccess: boolean) {
 function resetContactFormSuccess() {
   setContactFormView(false);
 
+  if (contactSuccessDelayId) {
+    clearTimeout(contactSuccessDelayId);
+    contactSuccessDelayId = null;
+  }
+
   if (contactSuccessTimeoutId) {
     clearTimeout(contactSuccessTimeoutId);
     contactSuccessTimeoutId = null;
@@ -149,6 +161,7 @@ async function postContactPayload(
 if (contactForm) {
   contactForm.addEventListener('submit', async (event) => {
     event.preventDefault();
+    if (isSubmitting) return;
     resetContactFormSuccess();
 
     if (!contactForm.checkValidity()) {
@@ -169,9 +182,9 @@ if (contactForm) {
       return;
     }
 
+    isSubmitting = true;
     if (contactSubmitBtn) {
       contactSubmitBtn.disabled = true;
-      contactSubmitBtn.classList.add('opacity-70', 'cursor-not-allowed');
     }
 
     if (contactSubmitLabel) {
@@ -193,20 +206,32 @@ if (contactForm) {
         successMessage,
         result.stored ? 'neutral' : 'success',
       );
-      showContactFormSuccess(successMessage);
+
+      if (contactSubmitBtn) {
+        contactSubmitBtn.disabled = false;
+      }
+      if (contactSubmitLabel) {
+        contactSubmitLabel.textContent = 'TRANSMIT DATA';
+      }
+      // Land the Sakuga checkmark before fading to the confirmation card.
+      contactSubmitBtn?.done?.(1.8);
+
+      contactSuccessDelayId = setTimeout(() => {
+        contactSuccessDelayId = null;
+        isSubmitting = false;
+        showContactFormSuccess(successMessage);
+      }, 1100);
     } catch (error) {
+      isSubmitting = false;
       console.error('Contact form submit error:', error);
       const message =
         error instanceof Error && error.message.trim().length > 0
           ? error.message.trim()
           : 'Delivery failed. Please retry or email me directly.';
       setContactFormStatus(message, 'error');
-    } finally {
       if (contactSubmitBtn) {
         contactSubmitBtn.disabled = false;
-        contactSubmitBtn.classList.remove('opacity-70', 'cursor-not-allowed');
       }
-
       if (contactSubmitLabel) {
         contactSubmitLabel.textContent = 'TRANSMIT DATA';
       }
