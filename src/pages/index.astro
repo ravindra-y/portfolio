@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Navbar from '@/components/sections/Navbar.astro';
+import MusicPlayer from '@/components/ui/MusicPlayer.astro';
 import Hero from '@/components/sections/Hero.astro';
 import Marquee from '@/components/ui/Marquee.astro';
 import About from '@/components/sections/About.astro';
@@ -16,6 +17,7 @@ import { SITE } from '@/data/site';
 
 <BaseLayout>
   <Navbar />
+  <MusicPlayer />
   <main>
     <Hero />
     <Marquee text={SITE.marqueeText} />

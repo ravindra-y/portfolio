@@ -1,0 +1,830 @@
+---
+interface Props {
+  src?: string;
+  promptSrc?: string;
+  promptText?: string;
+  trackTitle?: string;
+  class?: string;
+}
+
+const {
+  src = '/audio/nujabes-battle-cry.mp3',
+  promptSrc = '/audio/music-prompt.mp3',
+  promptText = 'Do you wanna play a music?',
+  trackTitle = 'Nujabes - Instrumental Battle Cry',
+  class: className = '',
+} = Astro.props;
+---
+
+<div
+  class={`music-player-wrap ${className}`}
+  data-music-wrap
+  data-docked="false"
+  data-animate="false"
+>
+  <div class="music-player-y" data-music-y>
+    <button
+      type="button"
+      class="music-player-btn cursor-hover cursor-pointer"
+      data-music-player
+      data-playing="false"
+      data-track-title={trackTitle}
+      aria-pressed="false"
+      aria-label={`Play ${trackTitle}`}
+    >
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="56 56 296 286"
+      class="w-full h-full overflow-visible block"
+      aria-hidden="true"
+    >
+      <!-- Hard shadow -->
+      <rect x="78" y="88" width="265" height="245" rx="34" fill="#000000" />
+
+      <!-- Turntable body -->
+      <rect
+        x="68"
+        y="78"
+        width="265"
+        height="245"
+        rx="34"
+        fill="#b49aff"
+        stroke="#000000"
+        stroke-width="6"
+      />
+
+      <!-- Left highlight -->
+      <path
+        d="M 85 110 L 85 280"
+        stroke="#ffffff"
+        stroke-width="4"
+        stroke-linecap="round"
+        opacity="0.6"
+      />
+
+      <!-- Top blue button/lid lip -->
+      <path
+        d="M 110 78 C 125 65, 165 65, 185 78"
+        fill="#8bb9ff"
+        stroke="#000000"
+        stroke-width="5"
+        stroke-linejoin="round"
+      />
+
+      <!-- Vinyl disc -->
+      <g class="record-spin">
+        <circle
+          cx="185"
+          cy="205"
+          r="102"
+          fill="#1e1e1e"
+          stroke="#000000"
+          stroke-width="5"
+        />
+        <circle
+          cx="185"
+          cy="205"
+          r="82"
+          fill="none"
+          stroke="#3a3a3a"
+          stroke-width="2"
+        />
+        <circle
+          cx="185"
+          cy="205"
+          r="65"
+          fill="none"
+          stroke="#3a3a3a"
+          stroke-width="2"
+        />
+        <path
+          d="M 105 180 A 84 84 0 0 1 160 125"
+          fill="none"
+          stroke="#d8d8d8"
+          stroke-width="5"
+          stroke-linecap="round"
+        />
+        <circle
+          cx="185"
+          cy="205"
+          r="32"
+          fill="#f06292"
+          stroke="#000000"
+          stroke-width="4"
+        />
+        <circle cx="185" cy="222" r="6" fill="#ffeb75" />
+        <circle
+          cx="185"
+          cy="205"
+          r="8"
+          fill="#ffffff"
+          stroke="#000000"
+          stroke-width="3"
+        />
+      </g>
+
+      <!-- Tonearm pivot -->
+      <circle
+        cx="295"
+        cy="118"
+        r="20"
+        fill="#ffffff"
+        stroke="#000000"
+        stroke-width="5"
+      />
+      <circle cx="295" cy="118" r="9" fill="#f06292" />
+
+      <!-- Tonearm (ON / playing) -->
+      <g class="arm-on">
+        <path
+          d="M 295 118 L 295 190 L 252 242"
+          fill="none"
+          stroke="#000000"
+          stroke-width="14"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M 295 118 L 295 190 L 252 242"
+          fill="none"
+          stroke="#ffeb75"
+          stroke-width="7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <rect
+          x="234"
+          y="232"
+          width="28"
+          height="16"
+          rx="4"
+          transform="rotate(38 248 240)"
+          fill="#ffeb75"
+          stroke="#000000"
+          stroke-width="4"
+        />
+      </g>
+
+      <!-- Tonearm (OFF / paused) -->
+      <g class="arm-off">
+        <path
+          d="M 295 118 L 308 188 L 308 232"
+          fill="none"
+          stroke="#000000"
+          stroke-width="14"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M 295 118 L 308 188 L 308 232"
+          fill="none"
+          stroke="#ffeb75"
+          stroke-width="7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <rect
+          x="294"
+          y="226"
+          width="28"
+          height="16"
+          rx="4"
+          transform="rotate(90 308 234)"
+          fill="#ffeb75"
+          stroke="#000000"
+          stroke-width="4"
+        />
+      </g>
+
+      <!-- Control knobs -->
+      <circle
+        cx="298"
+        cy="262"
+        r="12"
+        fill="#8bb9ff"
+        stroke="#000000"
+        stroke-width="4"
+      />
+      <line
+        x1="298"
+        y1="250"
+        x2="298"
+        y2="262"
+        stroke="#000000"
+        stroke-width="4"
+        stroke-linecap="round"
+      />
+
+      <circle
+        cx="298"
+        cy="292"
+        r="12"
+        fill="#ffeb75"
+        stroke="#000000"
+        stroke-width="4"
+      />
+      <line
+        x1="298"
+        y1="280"
+        x2="298"
+        y2="292"
+        stroke="#000000"
+        stroke-width="4"
+        stroke-linecap="round"
+      />
+
+      <!-- Power LED -->
+      <circle
+        class="status-led"
+        cx="92"
+        cy="298"
+        r="6"
+        stroke="#000000"
+        stroke-width="3"
+      />
+
+      <!-- Floating music notes (playing only) -->
+      <g class="note-disk-a">
+        <path
+          d="M -6 14 L -6 -12 L 12 -16 L 12 10"
+          fill="none"
+          stroke="#000000"
+          stroke-width="4"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <circle
+          cx="-10"
+          cy="14"
+          r="5.5"
+          fill="#8bb9ff"
+          stroke="#000000"
+          stroke-width="3"
+        />
+        <circle
+          cx="8"
+          cy="10"
+          r="5.5"
+          fill="#8bb9ff"
+          stroke="#000000"
+          stroke-width="3"
+        />
+      </g>
+      <g class="note-disk-b">
+        <path
+          d="M -4 12 L -4 -10 L 10 -14 L 10 8"
+          fill="none"
+          stroke="#000000"
+          stroke-width="4"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <circle
+          cx="-8"
+          cy="12"
+          r="5"
+          fill="#d8ffb8"
+          stroke="#000000"
+          stroke-width="3"
+        />
+        <circle
+          cx="6"
+          cy="8"
+          r="5"
+          fill="#d8ffb8"
+          stroke="#000000"
+          stroke-width="3"
+        />
+      </g>
+    </svg>
+    </button>
+
+    <audio data-music-audio src={src} preload="none" loop></audio>
+    <audio data-music-prompt-audio src={promptSrc} preload="auto"></audio>
+  </div>
+</div>
+
+<div
+  class="music-prompt"
+  data-music-prompt
+  data-visible="false"
+  data-docked="false"
+  role="tooltip"
+  aria-hidden="true"
+>
+  <span class="music-prompt-tail" data-music-prompt-tail aria-hidden="true"></span>
+  <span>{promptText}</span>
+</div>
+
+<style>
+  .music-player-wrap {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 55;
+    pointer-events: none;
+    transform: translate3d(12px, 0, 0);
+    will-change: transform;
+  }
+
+  .music-player-y {
+    width: 112px;
+    height: 112px;
+    transform-origin: top left;
+    pointer-events: auto;
+    transform: translate3d(0, 80px, 0) scale(0.5714);
+    will-change: transform;
+  }
+
+  @media (min-width: 640px) {
+    .music-player-wrap {
+      transform: translate3d(24px, 0, 0);
+    }
+
+    .music-player-y {
+      transform: translate3d(0, 96px, 0) scale(0.8571);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .music-player-wrap {
+      transform: translate3d(max(24px, calc((100vw - 80rem) / 2 + 16px)), 0, 0);
+    }
+
+    .music-player-y {
+      transform: translate3d(0, 96px, 0) scale(1);
+    }
+  }
+
+  @media (min-width: 1440px) {
+    .music-player-wrap {
+      transform: translate3d(max(12px, calc((100vw - 80rem) / 2 - 68px)), 0, 0);
+    }
+
+    .music-player-y {
+      transform: translate3d(0, 13px, 0) scale(0.5);
+    }
+  }
+
+  @media (min-width: 1536px) {
+    .music-player-wrap {
+      transform: translate3d(max(16px, calc((100vw - 80rem) / 2 - 92px)), 0, 0);
+    }
+
+    .music-player-y {
+      transform: translate3d(0, 12px, 0) scale(0.6429);
+    }
+  }
+
+  .music-player-wrap[data-animate='true'] {
+    transition: transform 720ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .music-player-wrap[data-animate='true'] .music-player-y {
+    transition: transform 720ms cubic-bezier(0.45, 0, 0.2, 1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .music-player-wrap[data-animate='true'],
+    .music-player-wrap[data-animate='true'] .music-player-y {
+      transition: none;
+    }
+  }
+
+  .music-player-btn {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    transition: transform 150ms ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .music-player-btn:hover {
+    transform: scale(1.06) rotate(-2deg);
+  }
+
+  .music-player-btn:active {
+    transform: scale(0.95);
+  }
+
+  .music-player-btn:focus-visible {
+    outline: 3px solid #000000;
+    outline-offset: 4px;
+    border-radius: 12px;
+  }
+
+  @keyframes vinyl-spin {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes rise-from-disk-a {
+    0% {
+      transform: translate(185px, 205px) scale(0.35) rotate(-12deg);
+      opacity: 0;
+    }
+    20% {
+      opacity: 1;
+    }
+    100% {
+      transform: translate(145px, 32px) scale(1.05) rotate(10deg);
+      opacity: 0;
+    }
+  }
+
+  @keyframes rise-from-disk-b {
+    0% {
+      transform: translate(185px, 205px) scale(0.3) rotate(10deg);
+      opacity: 0;
+    }
+    25% {
+      opacity: 1;
+    }
+    100% {
+      transform: translate(235px, 20px) scale(1) rotate(-8deg);
+      opacity: 0;
+    }
+  }
+
+  .record-spin {
+    transform-origin: 185px 205px;
+    animation: vinyl-spin 4s linear infinite;
+    animation-play-state: paused;
+  }
+
+  .note-disk-a,
+  .note-disk-b {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .arm-on {
+    display: none;
+  }
+
+  .arm-off {
+    display: inline;
+  }
+
+  .status-led {
+    fill: #4a4a4a;
+    transition: fill 0.2s ease;
+  }
+
+  .music-player-btn[data-playing='true'] .record-spin {
+    animation-play-state: running;
+  }
+
+  .music-player-btn[data-playing='true'] .note-disk-a {
+    animation: rise-from-disk-a 2.4s ease-out infinite;
+  }
+
+  .music-player-btn[data-playing='true'] .note-disk-b {
+    animation: rise-from-disk-b 2.4s ease-out infinite 1.2s;
+  }
+
+  .music-player-btn[data-playing='true'] .arm-on {
+    display: inline;
+  }
+
+  .music-player-btn[data-playing='true'] .arm-off {
+    display: none;
+  }
+
+  .music-player-btn[data-playing='true'] .status-led {
+    fill: #d8ffb8;
+  }
+
+  .music-prompt {
+    position: fixed;
+    z-index: 56;
+    max-width: min(260px, calc(100vw - 24px));
+    padding: 0.45rem 0.7rem;
+    background: #fbff48;
+    color: #121212;
+    border: 2px solid #000000;
+    box-shadow: 4px 4px 0px 0px #000000;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.25;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(6px) scale(0.9);
+    transform-origin: top left;
+    transition:
+      opacity 180ms ease,
+      transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .music-prompt[data-docked='true'] {
+    transform: translateY(-6px) scale(0.9);
+    transform-origin: bottom right;
+  }
+
+  .music-prompt[data-visible='true'] {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  .music-prompt-tail {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: #fbff48;
+    border-left: 2px solid #000000;
+    border-top: 2px solid #000000;
+    transform: rotate(45deg);
+    top: -6px;
+    left: 18px;
+  }
+
+  .music-prompt[data-docked='true'] .music-prompt-tail {
+    top: auto;
+    bottom: -6px;
+    left: auto;
+    right: 20px;
+    border-left: 0;
+    border-top: 0;
+    border-right: 2px solid #000000;
+    border-bottom: 2px solid #000000;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .music-prompt {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const BASE_SIZE = 112;
+  const DOCK_SCROLL_THRESHOLD = 80;
+
+  document.querySelectorAll<HTMLElement>('[data-music-wrap]').forEach((wrap) => {
+    const yLayer = wrap.querySelector<HTMLElement>('[data-music-y]');
+    const btn = wrap.querySelector<HTMLButtonElement>('[data-music-player]');
+    const audio = wrap.querySelector<HTMLAudioElement>('[data-music-audio]');
+    const promptAudio = wrap.querySelector<HTMLAudioElement>(
+      '[data-music-prompt-audio]',
+    );
+    const promptEl =
+      wrap.nextElementSibling?.matches('[data-music-prompt]')
+        ? (wrap.nextElementSibling as HTMLElement)
+        : null;
+    const promptTail = promptEl?.querySelector<HTMLElement>(
+      '[data-music-prompt-tail]',
+    );
+    if (!yLayer || !btn || !audio) return;
+
+    const trackTitle = btn.dataset.trackTitle ?? 'music';
+    let introTimer = 0;
+
+    const setPromptVisible = (visible: boolean) => {
+      if (!promptEl) return;
+      promptEl.dataset.visible = String(visible);
+      promptEl.setAttribute('aria-hidden', String(!visible));
+    };
+
+    const stopPromptAudio = () => {
+      if (!promptAudio) return;
+      promptAudio.pause();
+      promptAudio.currentTime = 0;
+    };
+
+    const playPromptAudio = () => {
+      if (!promptAudio || !audio.paused || !promptAudio.paused) return;
+      promptAudio.currentTime = 0;
+      promptAudio.play().catch(() => {
+        // Browser may block audio playback until a user gesture occurs.
+      });
+    };
+
+    const dismissIntro = () => {
+      if (introTimer) {
+        window.clearTimeout(introTimer);
+        introTimer = 0;
+      }
+    };
+
+    const syncState = (playing: boolean) => {
+      btn.dataset.playing = String(playing);
+      btn.setAttribute('aria-pressed', String(playing));
+      btn.setAttribute(
+        'aria-label',
+        playing ? `Pause ${trackTitle}` : `Play ${trackTitle}`,
+      );
+      if (playing) {
+        dismissIntro();
+        setPromptVisible(false);
+        stopPromptAudio();
+      }
+    };
+
+    audio.addEventListener('play', () => syncState(true));
+    audio.addEventListener('pause', () => syncState(false));
+    audio.addEventListener('ended', () => syncState(false));
+
+    btn.addEventListener('mouseenter', () => {
+      dismissIntro();
+      if (audio.paused) {
+        setPromptVisible(true);
+        playPromptAudio();
+      }
+    });
+
+    btn.addEventListener('mouseleave', () => {
+      setPromptVisible(false);
+      stopPromptAudio();
+    });
+
+    btn.addEventListener('focus', () => {
+      if (btn.matches(':focus-visible') && audio.paused) {
+        dismissIntro();
+        setPromptVisible(true);
+      }
+    });
+
+    btn.addEventListener('blur', () => {
+      setPromptVisible(false);
+      stopPromptAudio();
+    });
+
+    btn.addEventListener('click', async () => {
+      dismissIntro();
+      setPromptVisible(false);
+      stopPromptAudio();
+      if (audio.paused) {
+        try {
+          await audio.play();
+        } catch {
+          syncState(false);
+        }
+      } else {
+        audio.pause();
+      }
+    });
+
+    const brandLink = document.querySelector<HTMLElement>('nav a[href="#"]');
+
+    const getPlacement = (docked: boolean) => {
+      const vw = document.documentElement.clientWidth || window.innerWidth;
+      const vh = window.innerHeight;
+
+      if (docked) {
+        const size = vw < 640 ? 64 : vw < 1024 ? 76 : 84;
+        const margin = vw < 640 ? 16 : vw < 1024 ? 24 : 28;
+        return {
+          x: vw - size - margin,
+          y: vh - size - margin,
+          size,
+          scale: size / BASE_SIZE,
+        };
+      }
+
+      if (brandLink) {
+        const brandRect = brandLink.getBoundingClientRect();
+
+        // Place beside RAVINDRA.exe when there is room on the left
+        if (brandRect.left >= 78) {
+          const topLeftSize =
+            brandRect.left >= 120 ? 72 : brandRect.left >= 96 ? 64 : 56;
+          const gapToBrand =
+            brandRect.left >= 120 ? 20 : brandRect.left >= 96 ? 16 : 12;
+
+          return {
+            x: Math.max(12, Math.round(brandRect.left - topLeftSize - gapToBrand)),
+            y: Math.max(
+              12,
+              Math.round(brandRect.top + (brandRect.height - topLeftSize) / 2),
+            ),
+            size: topLeftSize,
+            scale: topLeftSize / BASE_SIZE,
+          };
+        }
+      }
+
+      if (vw < 640) {
+        return { x: 12, y: 80, size: 64, scale: 64 / BASE_SIZE };
+      }
+      if (vw < 1024) {
+        return { x: 24, y: 96, size: 96, scale: 96 / BASE_SIZE };
+      }
+      return {
+        x: Math.max(24, (vw - 1280) / 2 + 16),
+        y: 96,
+        size: BASE_SIZE,
+        scale: 1,
+      };
+    };
+
+    const positionPrompt = (
+      docked: boolean,
+      x: number,
+      y: number,
+      size: number,
+    ) => {
+      if (!promptEl) return;
+      const vw = document.documentElement.clientWidth || window.innerWidth;
+      const vh = window.innerHeight;
+      const tailOffset = Math.max(12, Math.round(size / 2 - 5));
+
+      promptEl.dataset.docked = String(docked);
+
+      if (docked) {
+        promptEl.style.left = 'auto';
+        promptEl.style.top = 'auto';
+        promptEl.style.right = `${Math.max(12, vw - (x + size))}px`;
+        promptEl.style.bottom = `${Math.max(12, vh - y + 12)}px`;
+        if (promptTail) {
+          promptTail.style.left = 'auto';
+          promptTail.style.right = `${tailOffset}px`;
+        }
+      } else {
+        promptEl.style.right = 'auto';
+        promptEl.style.bottom = 'auto';
+        promptEl.style.left = `${Math.max(12, x)}px`;
+        promptEl.style.top = `${y + size + 12}px`;
+        if (promptTail) {
+          promptTail.style.right = 'auto';
+          promptTail.style.left = `${tailOffset}px`;
+        }
+      }
+    };
+
+    let currentDocked: boolean | null = null;
+    let resizeFrame = 0;
+
+    const updatePosition = (animate: boolean) => {
+      const docked = window.scrollY > DOCK_SCROLL_THRESHOLD;
+      const { x, y, size, scale } = getPlacement(docked);
+
+      wrap.dataset.animate = String(animate);
+      wrap.dataset.docked = String(docked);
+      wrap.style.transform = `translate3d(${x}px, 0, 0)`;
+      yLayer.style.transform = `translate3d(0, ${y}px, 0) scale(${scale})`;
+      positionPrompt(docked, x, y, size);
+      currentDocked = docked;
+    };
+
+    updatePosition(false);
+    requestAnimationFrame(() => {
+      wrap.dataset.animate = 'true';
+    });
+
+    // Show the speech bubble briefly on first load to invite interaction
+    if (audio.paused) {
+      introTimer = window.setTimeout(() => {
+        if (audio.paused) {
+          setPromptVisible(true);
+          introTimer = window.setTimeout(() => {
+            if (!btn.matches(':hover')) {
+              setPromptVisible(false);
+            }
+            introTimer = 0;
+          }, 4200);
+        }
+      }, 900);
+    }
+
+    let scrollTicking = false;
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (scrollTicking) return;
+        scrollTicking = true;
+        requestAnimationFrame(() => {
+          scrollTicking = false;
+          const nextDocked = window.scrollY > DOCK_SCROLL_THRESHOLD;
+          if (nextDocked !== currentDocked) {
+            dismissIntro();
+            setPromptVisible(false);
+            stopPromptAudio();
+            updatePosition(true);
+          }
+        });
+      },
+      { passive: true },
+    );
+
+    window.addEventListener(
+      'resize',
+      () => {
+        updatePosition(false);
+        cancelAnimationFrame(resizeFrame);
+        resizeFrame = requestAnimationFrame(() => {
+          wrap.dataset.animate = 'true';
+        });
+      },
+      { passive: true },
+    );
+  });
+</script>
